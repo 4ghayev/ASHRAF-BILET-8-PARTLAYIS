@@ -1,0 +1,23 @@
+﻿@model ProjectCreateVM
+<form method="post">
+	<div asp-validation-summary="All"></div>
+	<div class="form-group">
+		<label asp-for="Name">Name</label>
+		<input asp-for="Name" class="form-control" placeholder="Enter Name">
+		<span asp-validation-for="Name"></span>
+	</div>
+
+	<div class="form-group">
+		<label asp-for="ImageUrl">ImageUrl</label>
+		<input asp-for="ImageUrl" class="form-control" placeholder="Enter ImageUrl">
+		<span asp-validation-for="ImageUrl"></span>
+	</div>
+
+	<div class="form-group">
+		<label asp-for="CategoryId">Category</label>
+		<select asp-for="CategoryId" asp-items=@ViewBag.Categories ><option value="value"></option></select>
+		<span asp-validation-for="CategoryId"></span>
+	</div>
+
+	<button type="submit" class="btn btn-primary">Submit</button>
+</form>
