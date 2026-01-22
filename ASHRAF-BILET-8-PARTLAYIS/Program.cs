@@ -1,15 +1,22 @@
 using ASHRAF_BILET_8_PARTLAYIS.Context;
+using ASHRAF_BILET_8_PARTLAYIS.Models;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace ASHRAF_BILET_8_PARTLAYIS
 {
-    public class Program
+    public class Program 
     {
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
             builder.Services.AddDbContext<AppDbContext>(options => 
             options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
+
+            builder.Services.AddIdentity<AppUser,IdentityRole>().AddEntityFrameworkStores<AppDbContext>();
+
+
 
             builder.Services.AddControllersWithViews();
 
@@ -21,6 +28,8 @@ namespace ASHRAF_BILET_8_PARTLAYIS
 
             app.UseRouting();
 
+
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.MapControllerRoute(

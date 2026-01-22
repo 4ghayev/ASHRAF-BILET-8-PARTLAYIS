@@ -1,0 +1,34 @@
+﻿@using ASHRAF_BILET_8_PARTLAYIS.ViewModels.AccountViewModels
+@model RegisterVM
+<div class="p-5"></div>
+<div class="p-5"></div>
+<div class="mx-5">
+
+	<form method="post">
+		<div class="form-group">
+			<label asp-for="Email"  class="form-label">Your Email</label>
+			<input asp-for="Email" type="email"  class="form-control" />
+			<span class="text-danger" asp-validation-for="Email"></span>
+		</div>
+
+		<div class="form-group">
+			<input asp-for="Username" type="text" class="form-control" />
+			<label asp-for="Username" class="form-label">Your Username</label>
+			<span class="text-danger" asp-validation-for="Username"></span>
+		</div>
+
+		<div class="form-group">
+			<label asp-for="Password" class="form-label">Password</label>
+			<input asp-for="Password" type="password" class="form-control" />
+			<span class="text-danger" asp-validation-for="Password"></span>
+		</div>
+
+		<div class="form-group">
+			<label asp-for="ConfirmPassword" class="form-label">Repeat your password</label>
+			<input asp-for="ConfirmPassword" type="password" class="form-control" />
+			<span class="text-danger" asp-validation-for="ConfirmPassword"></span>
+		</div>
+
+		<button type="submit" class="btn btn-primary">Submit</button>
+	</form>
+</div>

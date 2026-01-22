@@ -1,0 +1,28 @@
+﻿@using ASHRAF_BILET_8_PARTLAYIS.ViewModels.AccountViewModels
+
+@model LoginVM
+<div class="p-5" ></div>
+<div class="p-5"></div>
+<div class="mx-5">
+<form method="post">
+       
+     
+            <div class="form-outline flex-fill mb-0">
+                <input asp-for="UsernameOrEmail" type="text" id="form3Example1c" class="form-control" />
+                <label class="form-label" for="form3Example1c">Your Username</label>
+                <span class="text-danger" asp-validation-for="UsernameOrEmail"></span>
+            </div>
+
+
+
+       
+            
+            <div class="form-outline flex-fill mb-0">
+                <input asp-for="Password" type="password" id="form3Example4c" class="form-control" />
+                <label class="form-label" for="form3Example4c">Password</label>
+                <span class="text-danger" asp-validation-for="Password"></span>
+            </div>
+       
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+</div>
